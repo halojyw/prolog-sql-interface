@@ -1,0 +1,13 @@
+find_nonexistent_words([], []).
+find_nonexistent_words([Word|Rest], [Word|NonexistentRest]) :-
+    \+ word(Word),
+    find_nonexistent_words(Rest, NonexistentRest).
+find_nonexistent_words([_|Rest], NonexistentRest) :-
+    find_nonexistent_words(Rest, NonexistentRest).
+
+test_query1_with_timing(Result, Time) :-
+    Input = ['absent', 'blueberry', 'cherry', 'dragonfruit', 'fig', 'grape', 'kiwi', 'lemon'],
+    statistics(runtime, [Start|_]),        % 开始计时
+    find_nonexistent_words(Input, Result), % 执行查询
+    statistics(runtime, [End|_]),          % 结束计时
+    Time is End - Start.                   % 计算运行时间

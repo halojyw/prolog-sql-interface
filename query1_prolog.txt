@@ -1,0 +1,30 @@
+:- use_module(library(csv)).
+
+% 加载数据库中的单词
+:- ['C:/Users/王静怡/Desktop/Dissertation/Experiment/ENGLISH_CERF_WORDS_FIRST_COLUMN.pl'].
+
+% 从CSV文件中读取单词
+read_words_from_csv(File, Words) :-
+    csv_read_file(File, Rows, [functor(word), arity(1)]),
+    findall(Word, member(word(Word), Rows), Words).
+
+% 检查单词是否在数据库中
+word_in_db(Word) :-
+    word(Word).
+
+% 提取不在数据库中的单词
+extract_missing_words([], []).
+extract_missing_words([H|T], [H|Missing]) :-
+    \+ word_in_db(H),
+    extract_missing_words(T, Missing).
+extract_missing_words([H|T], Missing) :-
+    word_in_db(H),
+    extract_missing_words(T, Missing).
+
+% 主谓词
+run :-
+    read_words_from_csv('C:/Users/王静怡/Desktop/Dissertation/Experiment/new_selected_words.csv', SelectedWords),
+    extract_missing_words(SelectedWords, MissingWords),
+    format('Missing Words: ~w~n', [MissingWords]).
+
+
