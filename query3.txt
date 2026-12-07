@@ -1,0 +1,19 @@
+% 检查单词是否以指定字母开头
+starts_with(Word, Letter) :-
+    atom_chars(Word, [Letter|_]).
+
+% 查询所有以指定字母开头的单词
+find_words_starting_with(Letter, Result) :-
+    findall(Word, (word(Word), starts_with(Word, Letter)), Result).
+
+% 查询以'a'和'z'开头的单词
+find_words_with_a_and_z(AWords, ZWords) :-
+    find_words_starting_with('a', AWords),
+    find_words_starting_with('z', ZWords).
+
+% 计算查询时间的谓词
+test_query_with_timing(AWords, ZWords, Time) :-
+    statistics(runtime, [Start|_]),          % 开始计时
+    find_words_with_a_and_z(AWords, ZWords), % 执行查询
+    statistics(runtime, [End|_]),            % 结束计时
+    Time is End - Start.                     % 计算运行时间
